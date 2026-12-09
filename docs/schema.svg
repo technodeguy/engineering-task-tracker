@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="488" viewBox="0 0 830 488" role="img" aria-labelledby="title desc">
+<title id="title">Task tracker database relationships</title>
+<desc id="desc">Users and projects have a many-to-many relationship through project_members. One project has zero or more tasks. A project member can be assigned many tasks, and each task has zero or one assignee. Each comment belongs to one task and has one author. Each attachment belongs to one task and has one uploader. A task or user may have many comments and attachments.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#44677a"/></marker></defs>
+<style>text{font-family:system-ui,sans-serif;fill:#153848}.name{font-family:monospace;font-size:19px;font-weight:bold}.detail{font-size:14px}.edge{fill:none;stroke:#44677a;stroke-width:2;marker-end:url(#arrow)}</style>
+<rect width="830" height="488" rx="12" fill="#f7fafb"/>
+<text x="26" y="32" font-size="22" font-weight="bold">Task tracker relationships</text>
+<text x="26" y="55" class="detail">Read along the arrows.  1:M = one to many (zero or more)    ·    M:N = many to many</text>
+<path class="edge" d="M195 111H291"/>
+<path class="edge" d="M635 111H539"/>
+<path class="edge" d="M415 148V200"/>
+<path class="edge" d="M721 148V236H539"/>
+<path class="edge" d="M377 279V300H219V325"/>
+<path class="edge" d="M453 279V300H611V325"/>
+<path class="edge" d="M111 148V325"/>
+<path class="edge" d="M25 116H12V428H611V401"/>
+<text class="detail" x="227" y="102">1:M</text>
+<text class="detail" x="569" y="102">1:M</text>
+<text class="detail" x="427" y="179">1:M · assigned tasks</text>
+<text class="detail" x="560" y="229">1:M · owns tasks</text>
+<text class="detail" x="121" y="245">1:M · writes</text>
+<text class="detail" x="291" y="294">1:M</text>
+<text class="detail" x="511" y="294">1:M</text>
+<text class="detail" x="289" y="422">1:M · uploads</text>
+<text x="26" y="466" font-size="16" font-weight="bold">Users ↔ projects (M:N)</text>
+<text class="detail" x="233" y="466">A user can join many projects. A project can have many users.</text>
+<g><rect x="25" y="78" width="170" height="70" rx="9" fill="#fff" stroke="#97afba"/>
+<text class="name" x="39" y="104">users</text>
+<text class="detail" x="39" y="126">id · name · email</text>
+</g>
+<g><rect x="295" y="78" width="240" height="70" rx="9" fill="#dff2ee" stroke="#97afba"/>
+<text class="name" x="309" y="104">project_members</text>
+<text class="detail" x="309" y="126">One user + one project per row</text>
+</g>
+<g><rect x="635" y="78" width="170" height="70" rx="9" fill="#fff" stroke="#97afba"/>
+<text class="name" x="649" y="104">projects</text>
+<text class="detail" x="649" y="126">id · name</text>
+</g>
+<g><rect x="295" y="203" width="240" height="76" rx="9" fill="#dff2ee" stroke="#97afba"/>
+<text class="name" x="309" y="229">tasks</text>
+<text class="detail" x="309" y="251">One project per task</text>
+<text class="detail" x="309" y="270">Zero or one assignee per task</text>
+</g>
+<g><rect x="90" y="328" width="258" height="70" rx="9" fill="#fff" stroke="#97afba"/>
+<text class="name" x="104" y="354">task_comments</text>
+<text class="detail" x="104" y="376">author_id → users.id · body</text>
+</g>
+<g><rect x="482" y="328" width="258" height="70" rx="9" fill="#fff" stroke="#97afba"/>
+<text class="name" x="496" y="354">task_attachments</text>
+<text class="detail" x="496" y="376">uploaded_by → users.id · metadata</text>
+</g>
+</svg>

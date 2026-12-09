@@ -4,12 +4,30 @@ A NestJS API for tracking tasks in engineering projects.
 
 ## Run locally
 
-Use Node.js 22 and npm.
+Use Node.js 22.13 or later and npm. To start PostgreSQL with the supplied Compose file, use Docker with the Compose plugin.
 
 ```bash
 npm ci
 npm run build
+cp .env.example .env
+docker compose up -d --wait db
+npm run db:migrate
+npm run db:seed
 npm start
 ```
 
 `GET /` returns `Hello, world!`. The server listens on port `3000` by default. Set `PORT` to use a different port.
+
+## PostgreSQL
+
+![Database relationships for projects, users, memberships, tasks, comments, and attachments](docs/schema.svg)
+
+For example, project → tasks is **1:M** (one to many). A project can contain zero or more tasks, and each task belongs to exactly one project. Users ↔ projects is **M:N** (many to many) through `project_members`.
+
+The Compose database uses local development credentials and publishes port `55432` on localhost so it can run alongside a local PostgreSQL service on port `5432`. To use another host port, set `POSTGRES_PORT` and update the port in `DATABASE_URL` in `.env`. If you already have a PostgreSQL instance, create a database there and set `DATABASE_URL` to its connection string.
+
+NestJS opens a TypeORM connection before listening for HTTP requests. The app, migration command, and seed command read the same `DATABASE_URL`. Run the migrations explicitly before starting the app.
+
+The seed command inserts a demo project, two users and their memberships, two tasks, one comment, and one attachment record. You can rerun it without creating duplicates.
+
+Each task belongs to a project and has a deadline. A task can start unassigned. PostgreSQL requires any assignee to be a member of the same project. Attachments store file metadata.
