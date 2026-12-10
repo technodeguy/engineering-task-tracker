@@ -22,7 +22,7 @@ npm start
 
 ![Database relationships for projects, users, memberships, tasks, comments, and attachments](docs/schema.svg)
 
-For example, project → tasks is **1:M** (one to many). A project can contain zero or more tasks, and each task belongs to exactly one project. Users ↔ projects is **M:N** (many to many) through `project_members`.
+For example, project → tasks is **1:M** (one to many). A project can contain zero or more tasks, and each task belongs to exactly one project. Users ↔ projects is **M:N** (many to many) through `membership`.
 
 The Compose database uses local development credentials and publishes port `55432` on localhost so it can run alongside a local PostgreSQL service on port `5432`. To use another host port, set `POSTGRES_PORT` and update the port in `DATABASE_URL` in `.env`. If you already have a PostgreSQL instance, create a database there and set `DATABASE_URL` to its connection string.
 

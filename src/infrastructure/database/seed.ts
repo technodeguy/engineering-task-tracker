@@ -16,7 +16,7 @@ async function seed(): Promise<void> {
            'Upgrade the pump station and prepare drawings for review.')
         ON CONFLICT (id) DO NOTHING;
 
-        INSERT INTO project_members (project_id, user_id) VALUES
+        INSERT INTO membership (project_id, user_id) VALUES
           ('00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000001'),
           ('00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000002')
         ON CONFLICT (project_id, user_id) DO NOTHING;

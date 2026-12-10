@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="830" height="488" viewBox="0 0 830 488" role="img" aria-labelledby="title desc">
 <title id="title">Task tracker database relationships</title>
-<desc id="desc">Users and projects have a many-to-many relationship through project_members. One project has zero or more tasks. A project member can be assigned many tasks, and each task has zero or one assignee. Each comment belongs to one task and has one author. Each attachment belongs to one task and has one uploader. A task or user may have many comments and attachments.</desc>
+<desc id="desc">Users and projects have a many-to-many relationship through membership. One project has zero or more tasks. A project member can be assigned many tasks, and each task has zero or one assignee. Each comment belongs to one task and has one author. Each attachment belongs to one task and has one uploader. A task or user may have many comments and attachments.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#44677a"/></marker></defs>
 <style>text{font-family:system-ui,sans-serif;fill:#153848}.name{font-family:monospace;font-size:19px;font-weight:bold}.detail{font-size:14px}.edge{fill:none;stroke:#44677a;stroke-width:2;marker-end:url(#arrow)}</style>
 <rect width="830" height="488" rx="12" fill="#f7fafb"/>
@@ -29,7 +29,7 @@
 <text class="detail" x="39" y="126">id · name · email</text>
 </g>
 <g><rect x="295" y="78" width="240" height="70" rx="9" fill="#dff2ee" stroke="#97afba"/>
-<text class="name" x="309" y="104">project_members</text>
+<text class="name" x="309" y="104">membership</text>
 <text class="detail" x="309" y="126">One user + one project per row</text>
 </g>
 <g><rect x="635" y="78" width="170" height="70" rx="9" fill="#fff" stroke="#97afba"/>
