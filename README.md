@@ -28,6 +28,8 @@ The Compose database uses local development credentials and publishes port `5543
 
 NestJS opens a TypeORM connection before listening for HTTP requests. The app, migration command, and seed command read the same `DATABASE_URL`. Run the migrations explicitly before starting the app.
 
+Repository interfaces and models live in `src/application/persistence`. Their TypeORM implementations live in `src/infrastructure/database/repositories` and are registered with NestJS using injection tokens. Database constraints enforce relationships and errors propagate to callers for handling by the application layer. Attachment sizes use decimal strings to preserve PostgreSQL `bigint` precision.
+
 The seed command inserts a demo project, two users and their memberships, two tasks, one comment, and one attachment record. You can rerun it without creating duplicates.
 
 Each task belongs to a project and has a deadline. A task can start unassigned. PostgreSQL requires any assignee to be a member of the same project. Attachments store file metadata.
