@@ -1,3 +1,5 @@
+import type { TaskStatus } from '../task-status';
+
 export interface User {
   id: string;
   displayName: string;
@@ -16,8 +18,6 @@ export interface Membership {
   projectId: string;
   userId: string;
 }
-
-export type TaskStatus = 'todo' | 'in_progress' | 'done';
 
 export interface Task {
   id: string;
