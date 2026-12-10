@@ -18,6 +18,8 @@ npm start
 
 `GET /` returns `Hello, world!`. The server listens on port `3000` by default. Set `PORT` to use a different port.
 
+After startup, open [Swagger UI](http://localhost:3000/docs) or download the [OpenAPI JSON](http://localhost:3000/docs-json) or [YAML](http://localhost:3000/docs-yaml). Use the app’s configured port if you changed `PORT`.
+
 ## PostgreSQL
 
 ![Database relationships for projects, users, memberships, tasks, comments, and attachments](docs/schema.svg)
@@ -51,3 +53,11 @@ The routes validate UUIDs and JSON request bodies. Invalid input returns `400 Ba
 Task creation requires a title and an ISO 8601 deadline with a time zone. Status defaults to `todo` in the intended contract. Omit the assignee for an unassigned task, and send `"assigneeId": null` in a patch to clear an assignment. Attachment creation accepts `fileName`, `contentType`, and `sizeBytes` as metadata. Send the size as a decimal string.
 
 Each service contract accepts a caller ID. The intended authentication scheme is JWT Bearer. Once authentication is implemented, the app will validate the token before using its subject as the caller ID, including when setting the comment author or attachment uploader. The stub routes currently accept requests without a token.
+
+Swagger UI includes a description, request and response schemas, and examples for these operations. Use **Try it out** to exercise validation and see the current `501` responses. Responses labeled **Intended** describe the completed API.
+
+## Architecture
+
+- The Application layer defines service interfaces, DTOs, and repository interfaces in plain TypeScript.
+- The Infrastructure layer implements the repository interfaces with TypeORM and PostgreSQL. Migrations own schema changes, and NestJS connects the repositories to the app through dependency injection.
+- The API layer handles HTTP input validation and OpenAPI documentation. It uses the Application DTOs to define the intended results.
