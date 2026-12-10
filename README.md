@@ -33,3 +33,21 @@ Repository interfaces and models live in `src/application/persistence`. Their Ty
 The seed command inserts a demo project, two users and their memberships, two tasks, one comment, and one attachment record. You can rerun it without creating duplicates.
 
 Each task belongs to a project and has a deadline. A task can start unassigned. PostgreSQL requires any assignee to be a member of the same project. Attachments store file metadata.
+
+## API contracts
+
+The [Application service interfaces](src/application/services.ts) define the tracker operations. They use [Application DTOs](src/application/dtos.ts) for inputs and intended results.
+
+| Workflow | HTTP routes |
+|---|---|
+| Browse projects | `GET /projects`, `GET /projects/:projectId` |
+| Browse and create project tasks | `GET /projects/:projectId/tasks`, `POST /projects/:projectId/tasks` |
+| View and update a task | `GET /tasks/:taskId`, `PATCH /tasks/:taskId` |
+| Read and add task comments | `GET /tasks/:taskId/comments`, `POST /tasks/:taskId/comments` |
+| Read and add file metadata | `GET /tasks/:taskId/attachments`, `POST /tasks/:taskId/attachments` |
+
+The routes validate UUIDs and JSON request bodies. Invalid input returns `400 Bad Request`. Valid requests reach a stub and return `501 Not Implemented`.
+
+Task creation requires a title and an ISO 8601 deadline with a time zone. Status defaults to `todo` in the intended contract. Omit the assignee for an unassigned task, and send `"assigneeId": null` in a patch to clear an assignment. Attachment creation accepts `fileName`, `contentType`, and `sizeBytes` as metadata. Send the size as a decimal string.
+
+Each service contract accepts a caller ID. The intended authentication scheme is JWT Bearer. Once authentication is implemented, the app will validate the token before using its subject as the caller ID, including when setting the comment author or attachment uploader. The stub routes currently accept requests without a token.
